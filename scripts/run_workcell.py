@@ -85,6 +85,8 @@ def main():
     with mujoco.viewer.launch_passive(model, data) as viewer:
         # Set your custom camera angle immediately after opening
         with viewer.lock():
+            viewer.opt.frame = mujoco.mjtFrame.mjFRAME_WORLD
+            
             viewer.cam.azimuth = 179.41
             viewer.cam.elevation = -23.65
             viewer.cam.distance = 1.36
