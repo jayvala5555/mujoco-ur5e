@@ -47,5 +47,17 @@ Version control | Git and GitHub
 - [X] Workspace setup.
 - [X] Add UR5e Arm model.
 - [X] Workcell (Environment) setup.
-- [ ] Robot manipulation. 
+- [X] Gripper integration.
+- [ ] Robot manipulation.
 
+## Initial Pick and Place Implementation
+
+One integrated script with these stages:
+
+1. Move above the cube.
+2. Lower the gripper.
+3. Close the fingers and grasp.
+4. Lift the cube.
+5. Move above the tray.
+6. Lower and release the cube.
+7. Verify its final position.
