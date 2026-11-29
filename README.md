@@ -32,7 +32,7 @@ Success rate + execution time + robustness + failure analysis
 |---|---|
 Physics simulation | MuJoCo 3.2.2
 Robot | Universal Robots UR5e
-Robot model | Google DeepMind MuJoCo Menagerie
+Robot model source | Google DeepMind MuJoCo Menagerie
 Programming | Python, C++ where useful
 Vision | RGB camera, OpenCV
 Robot control | MuJoCo actuators, kinematics, trajectory planning
@@ -52,7 +52,7 @@ Version control | Git and GitHub
 
 ## Initial Pick and Place Implementation
 
-One integrated script with these stages:
+One integrated script [`run_pick_n_place.py`](./scripts/run_pick_n_place.py) with these stages:
 
 1. Move above the cube.
 2. Lower the gripper.
