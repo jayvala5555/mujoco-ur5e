@@ -116,13 +116,16 @@ def solve_ik(model, data, site_id, joint_ids,
 
 
 def step_simulation(model, data, viewer, steps):
-    for _ in range(steps):
+    for i in range(steps):
         if not viewer.is_running():
             return
 
         mujoco.mj_step(model, data)
-        viewer.sync()
-        time.sleep(model.opt.timestep)
+
+        # Render every 10 physics steps instead of every step
+        if i % 10 == 0:
+            viewer.sync()
+        # time.sleep(model.opt.timestep)
 
 
 def move_to_pose(model, data, viewer, site_id,
@@ -151,8 +154,10 @@ def move_to_pose(model, data, viewer, site_id,
         data.ctrl[:6] = command
 
         mujoco.mj_step(model, data)
-        viewer.sync()
-        time.sleep(model.opt.timestep)
+
+        if step % 10 == 0:
+            viewer.sync()
+        # time.sleep(model.opt.timestep)
     
     step_simulation(model, data, viewer, 300)
 
