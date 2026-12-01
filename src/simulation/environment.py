@@ -25,6 +25,9 @@ class Workcell:
         self.viewer = None
         self.step_count = 0
 
+        self.sample_callback = None
+        self.sample_every_n_steps = 25
+
         self.home_id = self._id(mujoco.mjtObj.mjOBJ_KEY, "home")
         self.cube_body_id = self._id(
             mujoco.mjtObj.mjOBJ_BODY, "red_cube"
@@ -96,6 +99,9 @@ class Workcell:
         mujoco.mj_forward(self.model, self.data)
         self.step_count = 0
 
+        if self.sample_callback is not None:
+            self.sample_callback()
+
     def set_viewer(self, viewer):
         self.viewer = viewer
 
@@ -106,6 +112,10 @@ class Workcell:
 
             mujoco.mj_step(self.model, self.data)
             self.step_count += 1
+
+            if (self.sample_callback is not None 
+                and self.step_count % self.sample_every_n_steps == 0):
+                self.sample_callback()
 
             if (self.viewer is not None and self.step_count % self.render_every == 0):
                 self.viewer.sync()
