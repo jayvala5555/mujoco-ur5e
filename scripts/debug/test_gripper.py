@@ -5,7 +5,7 @@ import mujoco
 import mujoco.viewer
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = PROJECT_ROOT / "assets" / "workcell.xml"
 
 
