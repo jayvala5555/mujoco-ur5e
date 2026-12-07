@@ -296,14 +296,16 @@ def main():
 
                 with torch.inference_mode():
 
+                    # Prepare observation
                     processed = preprocessor(batch)
 
+                    # Reset action queue before generating a fresh chunk
                     policy.reset()
 
-                    predicted_chunk = policy.predict_action_chunk(
-                        processed
-                    )
+                    # Predict the next 50 actions
+                    predicted_chunk = policy.predict_action_chunk(processed)
 
+                    # Convert predictions to environment action values
                     predicted_chunk = postprocessor(predicted_chunk)
 
                 inference_time = time.time() - inference_start
