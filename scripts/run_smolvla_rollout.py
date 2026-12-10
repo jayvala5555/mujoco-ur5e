@@ -42,12 +42,19 @@ IMAGE_HEIGHT = 480
 
 SIM_STEPS_PER_ACTION = 25  # 25 * 0.002 seconds = 0.05 seconds = 20 Hz
 
+# Model predicts 50 actions per inference.
+# Execute the full 269-action demonstration.
+
 REPLAN_HORIZON = 50
 MAX_EXECUTED_ACTIONS = 50
 
 # Maximum target change per action
-MAX_ARM_DELTA = 0.12
-MAX_FINGER_DELTA = 0.003
+# Slower joint target changes for trajectory inspection
+MAX_ARM_DELTA = 0.03
+MAX_FINGER_DELTA = 0.0015
+
+# Wall-clock delay between successive actions
+ACTION_WALL_TIME = 0.10
 
 JOINT_NAMES = [
     "shoulder_pan_joint",
@@ -153,16 +160,33 @@ def prepare_safe_action(model, raw_action, previous_target):
 
 
 def execute_action(model, data, viewer, target):
-    """Execute one 20 Hz joint-position action."""
+    """Execute one slowed 20 Hz joint-position action."""
 
     for _ in range(SIM_STEPS_PER_ACTION):
         data.ctrl[:] = target
         mujoco.mj_step(model, data)
 
         if not np.isfinite(data.qpos).all():
-            raise RuntimeError("Simulation produced invalid joint positions.")
+            raise RuntimeError(
+                "Simulation produced invalid joint positions."
+            )
 
+    # Update the viewer after this action
     viewer.sync()
+
+    # Slow down playback so the trajectory is easier to inspect
+    time.sleep(ACTION_WALL_TIME)
+
+    # """Execute one 20 Hz joint-position action."""
+    
+    # for _ in range(SIM_STEPS_PER_ACTION):
+    #     data.ctrl[:] = target
+    #     mujoco.mj_step(model, data)
+
+    #     if not np.isfinite(data.qpos).all():
+    #         raise RuntimeError("Simulation produced invalid joint positions.")
+
+    # viewer.sync()
 
 
 # ============================================================
