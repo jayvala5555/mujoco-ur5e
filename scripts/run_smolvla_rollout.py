@@ -287,7 +287,15 @@ def main():
         "red_cube",
     )
 
-    previous_target = data.ctrl.copy()
+    # Initialize actuator targets from the actual robot joint positions.
+    # Do not assume data.ctrl matches the home keyframe qpos.
+    previous_target = get_joint_state(model, data).astype(np.float64)
+
+    # Ensure the position actuators initially hold the robot at home.
+    data.ctrl[:] = previous_target
+
+    print("Initial joint positions:", np.round(previous_target, 4))
+    print("Initial actuator controls:", np.round(data.ctrl, 4))
 
     executed_actions = 0
     inference_count = 0
@@ -371,6 +379,14 @@ def main():
                         actions[index],
                         previous_target,
                     )
+
+                    if executed_actions < 5:
+                        print(
+                            f"\nAction {executed_actions + 1}"
+                            f"\nRaw prediction: {np.round(actions[index], 4)}"
+                            f"\nExecuted target: {np.round(target, 4)}"
+                            f"\nActual joint state: {np.round(get_joint_state(model, data), 4)}"
+                        )
 
                     # Sim step called here in this function
                     execute_action(
