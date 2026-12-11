@@ -361,7 +361,7 @@ This project serves as a foundation for exploring:
 - [SmolVLA Research and Architecture](https://github.com/huggingface/blog/blob/main/smolvla.md)
 - [MuJoCo Documentation](https://mujoco.readthedocs.io/)
 - [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
-- [Universal Robots](https://www.universal-robots.com/)
+<!-- - [Universal Robots](https://www.universal-robots.com/) -->
 
 ## Acknowledgements
 
