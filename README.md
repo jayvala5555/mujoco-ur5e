@@ -230,12 +230,12 @@ mujoco-vla-ur5e/
 
 ### Prerequisites
 
-- Ubuntu Linux (development environment: Ubuntu 24.04).
-- Python 3.12.
-- MuJoCo 3.2.2.
-- PyTorch.
-- Hugging Face LeRobot with SmolVLA dependencies.
-- NVIDIA GPU recommended for model fine-tuning and inference.
+- Ubuntu Linux (development environment: Ubuntu 24.04)
+- Python 3.12
+- MuJoCo 3.2.2
+- PyTorch
+- Hugging Face LeRobot with SmolVLA dependencies
+- NVIDIA GPU recommended for model fine-tuning and inference
 
 ### 1. Clone the Repository
 
