@@ -179,17 +179,17 @@ def main():
             )
 
         # Check whether a one-frame forward alignment improves the error.
-        if count > 1:
-            shifted_error = (
-                predicted_actions[:-1] - expert_actions[1:]
-            )
+        # if count > 1:
+        #     shifted_error = (
+        #         predicted_actions[:-1] - expert_actions[1:]
+        #     )
 
-            shifted_mae = np.mean(np.abs(shifted_error))
+        #     shifted_mae = np.mean(np.abs(shifted_error))
 
-            print(
-                "\nOne-frame forward alignment MAE:",
-                round(float(shifted_mae), 5)
-            )
+        #     print(
+        #         "\nOne-frame forward alignment MAE:",
+        #         round(float(shifted_mae), 5)
+        #     )
 
         print("\nSame-index alignment MAE:", round(float(np.mean(np.abs(error))), 5))
 

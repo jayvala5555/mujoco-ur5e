@@ -42,10 +42,11 @@ IMAGE_HEIGHT = 480
 
 SIM_STEPS_PER_ACTION = 25  # 25 * 0.002 seconds = 0.05 seconds = 20 Hz
 
-# Model predicts 50 actions per inference.
-# Execute the full 269-action demonstration.
+# Predict 50 actions, execute only the first 5,
+# then capture a fresh observation and replan.
+REPLAN_HORIZON = 5
 
-REPLAN_HORIZON = 50
+# Total action budget for this experiment.
 MAX_EXECUTED_ACTIONS = 50
 
 # Maximum target change per action
@@ -54,7 +55,7 @@ MAX_ARM_DELTA = 0.03
 MAX_FINGER_DELTA = 0.0015
 
 # Wall-clock delay between successive actions
-ACTION_WALL_TIME = 0.10
+ACTION_WALL_TIME = 0.05
 
 JOINT_NAMES = [
     "shoulder_pan_joint",
@@ -353,14 +354,33 @@ def main():
                     raise RuntimeError(
                         f"Unexpected action chunk shape: {actions.shape}"
                     )
-
+                
                 inference_count += 1
 
+                print("\n" + "=" * 60)
+                print(f"REPLAN #{inference_count}")
+                print("=" * 60)
+
+                print(f"Inference time: {inference_time:.2f}s")
+                print(f"Predicted chunk shape: {actions.shape}")
+
                 print(
-                    f"\nInference {inference_count}: "
-                    f"{inference_time:.2f}s | "
-                    f"Chunk shape: {actions.shape}"
+                    "Current robot state:",
+                    np.round(state, 4),
                 )
+
+                print(
+                    "Current actuator targets:",
+                    np.round(previous_target, 4),
+                )
+
+                print(
+                    "Current cube position:",
+                    np.round(data.xpos[cube_id], 4),
+                )
+
+                print("\nFirst 5 predicted actions:")
+                print(np.round(actions[:5], 4))
 
                 # Execute only the first part of the predicted chunk
                 count = min(
@@ -380,12 +400,13 @@ def main():
                         previous_target,
                     )
 
-                    if executed_actions < 5:
+                    if index == 0:
                         print(
-                            f"\nAction {executed_actions + 1}"
+                            "\nFirst action of this replan:"
                             f"\nRaw prediction: {np.round(actions[index], 4)}"
                             f"\nExecuted target: {np.round(target, 4)}"
-                            f"\nActual joint state: {np.round(get_joint_state(model, data), 4)}"
+                            f"\nActual joint state: "
+                            f"{np.round(get_joint_state(model, data), 4)}"
                         )
 
                     # Sim step called here in this function
@@ -396,13 +417,26 @@ def main():
                         target,
                     )
 
+                    
                     previous_target = target.copy()
                     executed_actions += 1
 
-                    if executed_actions % 10 == 0:
+                    if executed_actions % 5 == 0:
+                        current_state = get_joint_state(model, data)
+
                         print(
-                            f"Executed {executed_actions}/"
+                            f"\nExecuted {executed_actions}/"
                             f"{MAX_EXECUTED_ACTIONS} actions"
+                        )
+
+                        print(
+                            "Robot state:",
+                            np.round(current_state, 4),
+                        )
+
+                        print(
+                            "Cube position:",
+                            np.round(data.xpos[cube_id], 4),
                         )
 
                 if not viewer.is_running():
